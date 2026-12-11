@@ -1,0 +1,22 @@
+术语,定义,功能,相关专有名词
+UEFI,统一可扩展固件接口，现代计算机固件标准，替代传统BIOS,初始化硬件、加载操作系统引导程序，将控制权交给OS,GPT,ESP,Secure Boot,NVRAM,CSM,ACPI,.efi,Legacy BIOS
+GPT,GUID分区表，Global Unique IDUEFI配套的磁盘分区方案，支持超2TB硬盘和128个分区,管理磁盘分区布局，存储分区信息（含备份）GPT 代替老 MBR，解决：>2TB 盘认不全 / 只能4个主分区 / 分区表坏了就完蛋 这三个老毛病，同时跟 UEFI 搭配成为现代电脑的启动底座。,UEFI,MBR,ESP
+ESP,EFI系统分区，FAT32格式的小分区，存放引导文件(.efi),存储操作系统引导加载器和驱动程序，供UEFI读取启动,UEFI,GPT,bootmgfw.efi
+Secure Boot,安全启动，UEFI的数字签名验证机制,只允许运行经可信签名的引导文件，防止启动级恶意软件,UEFI,数字签名,shim,PK/KEK/db
+NVRAM,非易失性RAM，主板上存储UEFI配置的芯片,保存启动项顺序、变量设置（如BootOrder）,UEFI,Boot Entry,UEFI变量
+CSM,兼容性支持模块，UEFI中的Legacy模拟层,允许UEFI兼容传统BIOS模式（MBR、无UEFI驱动）,UEFI,Legacy BIOS,MBR
+ACPI,高级配置与电源管理接口，由UEFI固件暴露给OS,管理硬件发现、电源状态（睡眠/唤醒/关机）,UEFI,电源管理,硬件抽象
+.efi,EFI可执行文件，UEFI环境下的应用程序/驱动程序,作为UEFI引导加载器或工具（如Shell）运行,UEFI,bootmgfw.efi,bootx64.efi
+Legacy BIOS,传统基本输入输出系统，1980年代固件标准,在16位实模式下初始化硬件并加载MBR引导,UEFI,MBR,CSM
+所属领域,计算机固件与系统引导技术,定义从硬件初始化到操作系统加载之间的固件层标准与协议,BIOS,UEFI,GPT,MBR,PXE,ACPI,TPM,SMBIOS
+POST,加电自检，固件在硬件初始化阶段执行的诊断过程,检测CPU、内存、显卡等关键硬件是否正常，失败则报警或报错码,BIOS,UEFI,BEEP Code,Q-Code
+MBR,主引导记录，传统磁盘的第一个扇区（512字节）,存储分区表和引导代码，BIOS加载其前446字节启动系统,Legacy BIOS,GPT,引导扇区,DPT
+PXE,预启动执行环境，通过网络启动计算机的协议,使无盘工作站或远程安装系统能从网络服务器获取引导镜像,DHCP,TFTP,UEFI Network Boot,iPXE
+Bootloader,引导加载程序，位于固件与操作系统内核之间,负责加载操作系统内核到内存并传递控制权,GRUB,Windows Boot Manager,shim,BOOTMGR
+GRUB,Grand Unified Bootloader，多系统引导管理器,支持多内核选择、命令行、链式加载，常用于Linux,UEFI,MBR,grub.cfg,chainloader
+UEFI Shell,UEFI提供的命令行交互环境,用于手动执行.efi程序、查看/修改NVRAM变量、调试固件,map,fs0:,bcfg,edit
+TPM,可信平台模块，独立安全芯片，存储加密密钥与度量值,提供硬件级安全：密钥存储、平台完整性度量、远程证明,Secure Boot,Measured Boot,TPM PCR,Key Attestation
+SMBIOS,系统管理BIOS，描述硬件组件信息的标准接口,向操作系统提供主板、BIOS版本、内存槽等静态硬件信息,DMI,Sysfs,dmidecode,BIOS Vendor
+UEFI Capsule Update,UEFI固件更新的标准机制,通过操作系统或UEFI Shell将固件更新包写入Flash，无需DOS,UpdateCapsule,ESRT,FWUPD,fwupd
+Runtime Services,UEFI运行时服务，操作系统启动后仍可调用的固件函数,提供时间、变量、重置等接口，用于休眠恢复等场景,GetVariable,SetVariable,ResetSystem,GetTime
+SMM,系统管理模式，x86 CPU的最高特权模式，独立于OS,处理固件级任务如电源管理、硬件错误、USB键盘模拟,System Management RAM,SMI,SMM Driver,PI

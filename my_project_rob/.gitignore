@@ -1,0 +1,10 @@
+# Python 虚拟环境
+venv/
+.venv/
+
+# Python 缓存文件
+__pycache__/
+*.pyc
+
+# 环境变量文件（通常包含敏感信息）
+.env

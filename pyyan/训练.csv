@@ -1,0 +1,7 @@
+列名,含义,类型,总定义
+study_hours,每天学习时长（小时）,数值,study_hours每天学习时长（小时）
+attendance,出勤率（%）,数值,attendance出勤率（%）
+previous_score,上次考试分数,数值,previous_score上次考试分数
+sleep_hours,每天睡眠时长,数值,sleep_hours每天睡眠时长
+extracurricular,是否参加社团（0/1）,类别,extracurricular是否参加社团（0/1）
+passed,目标标签：是否及格（0/1）,标签,passed目标标签：是否及格（0/1）
